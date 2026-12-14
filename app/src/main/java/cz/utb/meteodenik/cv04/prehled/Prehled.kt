@@ -1,0 +1,48 @@
+package cz.utb.meteodenik.cv04.prehled
+
+data class Mesto(val nazev: String, val teplota: Double)
+
+fun Double.jakoCelsia(): String = "$this C"
+
+fun Mesto.popis(): String = "$nazev: ${teplota.jakoCelsia()}"
+
+sealed interface Stav {
+    data object Nacita : Stav
+    data object Chyba : Stav
+    data object Prazdno : Stav
+    data class Hotovo(val mesta: List<Mesto>) : Stav
+}
+
+class Prehled(val mesta: List<Mesto>) {
+    var stav: Stav = Stav.Hotovo(mesta)
+    fun textStavu(): String = when (val s = stav) {
+        Stav.Nacita -> "Načítám…"
+        Stav.Chyba -> "Chyba"
+        Stav.Prazdno -> "Nic tu není"
+        is Stav.Hotovo -> "Měst: ${s.mesta.size}"
+    }
+
+    fun nejteplejsi(): Mesto? = mesta.maxByOrNull { it.teplota }
+
+    fun vypis() {
+        mesta.forEach { println(it.popis()) }
+
+        println(textStavu())
+
+        nejteplejsi()?.let {
+            println("Nejtepleji: ${it.nazev} (${it.teplota.jakoCelsia()})")
+        }
+    }
+}
+
+fun main() {
+    val p = Prehled(
+        listOf(
+            Mesto("Zlín", 21.4),
+            Mesto("Brno", 23.0),
+            Mesto("Otrokovice", 20.9)
+        )
+    )
+
+    p.vypis()
+}

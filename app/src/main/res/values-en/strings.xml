@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="uvodni_text">Weather Diary — Lilyan Arnfelser</string>
+    <string name="text_po_kliknuti">Today it was 21 °C and sunny.</string>
+    <string name="akce_zmen_text">Record today\'s weather</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="teplota_neznama">Unknown temperature</string>
+
+    <string name="detail_souhrn">%1$s currently has %2$.1f °C</string>
+
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">My cities — %d record</item>
+        <item quantity="other">My cities — %d records</item>
+    </plurals>
+
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_vysvetleni">Your approximate location allows us to offer weather information for your city without manual searching.</string>
+    <string name="poloha_pokracovat">Continue</string>
+    <string name="poloha_povolena">Location permission granted</string>
+    <string name="poloha_bez_opravneni">Without location permission, select a city manually.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_souradnice">Location: %1$.4f, %2$.4f</string>
+    <string name="poloha_nedostupna">Location unavailable</string>
+
+    <string name="vizitka_email_popis">Email: %1$s</string>
+    <string name="vizitka_avatar_popis">Avatar: %1$s</string>
+
+    <string name="mesto_nazev">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_duplikat">City already exists</string>
+    <string name="mesto_smazat">Delete</string>
+    <string name="mesto_smazat_popis">Delete city %1$s</string>
+
+    <plurals name="mesta_pocet">
+        <item quantity="one">%d city</item>
+        <item quantity="other">%d cities</item>
+    </plurals>
+
+    <string name="debug_pocet_mest">Number of cities: %1$d</string>
+    <string name="debug_teplota">Temperature will be added in lesson 11</string>
+
+    <string name="zpet">Back</string>
+</resources>

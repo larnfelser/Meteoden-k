@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">MeteoDeník</string>
+    <string name="uvodni_text">Meteo deník — Lilyan Arnfelser</string>
+    <string name="text_po_kliknuti">Dnes bylo 21 °C a jasno.</string>
+    <string name="akce_zmen_text">Zapsat dnešní počasí</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="mesto_nezname">Neznámé město</string>
+    <string name="teplota_neznama">Neznámá teplota</string>
+
+    <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
+
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">Moje města — %d záznam</item>
+        <item quantity="few">Moje města — %d záznamy</item>
+        <item quantity="many">Moje města — %d záznamu</item>
+        <item quantity="other">Moje města — %d záznamů</item>
+    </plurals>
+
+    <string name="poloha_zjistit">Zjistit polohu</string>
+    <string name="poloha_vysvetleni">Díky přibližné poloze vám můžeme nabídnout počasí ve vašem městě bez nutnosti ručního vyhledávání.</string>
+    <string name="poloha_pokracovat">Pokračovat</string>
+    <string name="poloha_povolena">Poloha je povolena</string>
+    <string name="poloha_bez_opravneni">Bez oprávnění k poloze vyberte město ručně.</string>
+    <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="poloha_souradnice">Poloha: %1$.4f, %2$.4f</string>
+    <string name="poloha_nedostupna">Poloha není dostupná</string>
+
+    <string name="vizitka_email_popis">E-mail: %1$s</string>
+    <string name="vizitka_avatar_popis">Avatar: %1$s</string>
+
+    <string name="mesto_nazev">Název města</string>
+    <string name="mesto_pridat">Přidat</string>
+    <string name="mesto_duplikat">Město již existuje</string>
+    <string name="mesto_smazat">Smazat</string>
+    <string name="mesto_smazat_popis">Smazat město %1$s</string>
+
+    <plurals name="mesta_pocet">
+        <item quantity="one">%d město</item>
+        <item quantity="few">%d města</item>
+        <item quantity="many">%d města</item>
+        <item quantity="other">%d měst</item>
+    </plurals>
+
+    <string name="debug_pocet_mest">Počet měst: %1$d</string>
+    <string name="debug_teplota">Teplotu doplníme v lekci 11</string>
+
+    <string name="zpet">Zpět</string>
+</resources>
