@@ -195,6 +195,10 @@ fun MestoKarta(
                         stringResource(R.string.teplota_format, it)
                     } ?: stringResource(R.string.teplota_neznama)
                 )
+
+                mesto.pocasi?.let {
+                    Text(stringResource(it.stav.textRes()))
+                }
             }
 
             TextButton(

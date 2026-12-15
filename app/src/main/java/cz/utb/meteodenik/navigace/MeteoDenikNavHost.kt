@@ -40,8 +40,21 @@ fun MeteoDenikNavHost(
                 it.id == detailViewModel.mestoId
             }
 
+            val pocasi by detailViewModel.pocasi.collectAsStateWithLifecycle()
+
+            LaunchedEffect(mesto?.id) {
+                mesto?.let {
+                    detailViewModel.nactiPocasi(it)
+                }
+            }
+
             DetailObrazovka(
-                mesto = mesto,
+                mesto = mesto?.let {
+                    it.copy(
+                        teplotaC = pocasi?.teplotaC ?: it.teplotaC,
+                        pocasi = pocasi ?: it.pocasi
+                    )
+                },
                 onZpet = {
                     navController.popBackStack()
                 }

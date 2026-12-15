@@ -41,4 +41,19 @@
     <string name="debug_teplota">Temperature will be added in lesson 11</string>
 
     <string name="zpet">Back</string>
+
+    <string name="pocasi_jasno">Clear</string>
+    <string name="pocasi_polojasno">Partly cloudy</string>
+    <string name="pocasi_zatazeno">Overcast</string>
+    <string name="pocasi_mlha">Fog</string>
+    <string name="pocasi_mrholeni">Drizzle</string>
+    <string name="pocasi_dest">Rain</string>
+    <string name="pocasi_snezeni">Snow</string>
+    <string name="pocasi_prehanky">Showers</string>
+    <string name="pocasi_bourka">Thunderstorm</string>
+    <string name="pocasi_neznamy">Unknown weather</string>
+
+    <string name="detail_vlhkost">Humidity: %1$d %%</string>
+    <string name="detail_vitr">Wind speed: %1$.1f km/h</string>
+    <string name="detail_cas">Record time (UTC): %1$s</string>
 </resources>

@@ -8,6 +8,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.ui.textRes
+import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,7 +37,8 @@ fun DetailObrazovka(
         Column(
             modifier = Modifier
                 .padding(padding)
-                .padding(16.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             val teplota = mesto?.teplotaC
 
@@ -49,6 +52,33 @@ fun DetailObrazovka(
                 else
                     stringResource(R.string.teplota_neznama)
             )
+
+            mesto?.pocasi?.let { pocasi ->
+                Text(stringResource(pocasi.stav.textRes()))
+
+                Text(
+                    stringResource(
+                        R.string.detail_vlhkost,
+                        pocasi.vlhkostProcent
+                    )
+                )
+
+                Text(
+                    stringResource(
+                        R.string.detail_vitr,
+                        pocasi.rychlostVetruKmH
+                    )
+                )
+
+                Text(
+                    stringResource(
+                        R.string.detail_cas,
+                        pocasi.cas.format(
+                            DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
+                        )
+                    )
+                )
+            }
         }
     }
 }
