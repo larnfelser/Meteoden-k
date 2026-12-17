@@ -7,14 +7,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.DuvodSelhani
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.ui.textRes
+import cz.utb.meteodenik.ui.textProUzivatele
 import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailObrazovka(
     mesto: Mesto?,
+    nacitaSe: Boolean,
+    chyba: DuvodSelhani?,
+    onObnovit: () -> Unit,
     onZpet: () -> Unit
 ) {
     Scaffold(
@@ -40,6 +45,25 @@ fun DetailObrazovka(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            if (nacitaSe) {
+                CircularProgressIndicator()
+                Text(stringResource(R.string.nacitam))
+            }
+
+            if (chyba != null) {
+                Text(
+                    text = stringResource(chyba.textProUzivatele()),
+                    color = MaterialTheme.colorScheme.error
+                )
+
+                Button(
+                    onClick = onObnovit,
+                    enabled = !nacitaSe
+                ) {
+                    Text(stringResource(R.string.zkusit_znovu))
+                }
+            }
+
             val teplota = mesto?.teplotaC
 
             Text(
@@ -78,6 +102,17 @@ fun DetailObrazovka(
                         )
                     )
                 )
+            }
+
+            if (chyba == null) {
+                Button(
+                    onClick = onObnovit,
+                    enabled = !nacitaSe &&
+                            mesto?.sirka != null &&
+                            mesto.delka != null
+                ) {
+                    Text(stringResource(R.string.obnovit))
+                }
             }
         }
     }

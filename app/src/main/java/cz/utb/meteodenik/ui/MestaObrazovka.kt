@@ -1,4 +1,5 @@
 package cz.utb.meteodenik.ui
+import cz.utb.meteodenik.data.DuvodSelhani
 
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
@@ -51,7 +52,10 @@ fun MestaObrazovka(
             }
         },
         onSmazatMesto = viewModel::smazMesto,
-        onOtevrit = onOtevrit
+        onOtevrit = onOtevrit,
+        nacitaSe = stav.nacitaSe,
+        chyba = stav.chyba,
+        onObnovit = viewModel::obnovPocasi
     )
 }
 
@@ -65,7 +69,10 @@ fun MestaObsah(
     onPridatMesto: () -> Unit,
     onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    onOtevrit: (Mesto) -> Unit = {}
+    onOtevrit: (Mesto) -> Unit = {},
+    nacitaSe: Boolean = false,
+    chyba: DuvodSelhani? = null,
+    onObnovit: () -> Unit = {}
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -73,6 +80,14 @@ fun MestaObsah(
             TopAppBar(
                 title = {
                     Text(stringResource(R.string.app_name))
+                },
+                actions = {
+                    TextButton(
+                        onClick = onObnovit,
+                        enabled = !nacitaSe
+                    ) {
+                        Text(stringResource(R.string.obnovit))
+                    }
                 }
             )
         }
@@ -83,6 +98,28 @@ fun MestaObsah(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            if (nacitaSe) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Text(stringResource(R.string.nacitam))
+            }
+
+            if (chyba != null) {
+                Text(
+                    text = stringResource(chyba.textProUzivatele()),
+                    color = MaterialTheme.colorScheme.error
+                )
+
+                Button(
+                    onClick = onObnovit,
+                    enabled = !nacitaSe
+                ) {
+                    Text(stringResource(R.string.zkusit_znovu))
+                }
+            }
+
             PridatMestoRadek(
                 novyNazev,
                 jeChyba,
@@ -99,11 +136,7 @@ fun MestaObsah(
                 style = MaterialTheme.typography.titleMedium
             )
 
-            MestaSeznam(
-                mesta,
-                onSmazatMesto,
-                onOtevrit
-            )
+            MestaSeznam(mesta, onSmazatMesto, onOtevrit)
         }
     }
 }

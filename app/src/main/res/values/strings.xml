@@ -60,4 +60,16 @@
     <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
     <string name="detail_vitr">Rychlost větru: %1$.1f km/h</string>
     <string name="detail_cas">Čas záznamu (UTC): %1$s</string>
+
+    <string name="chyba_bez_pripojeni">Zkontrolujte připojení k internetu.</string>
+    <string name="chyba_server_neodpovida">Server neodpovídá. Zkuste to později.</string>
+    <string name="chyba_prilis_mnoho_dotazu">Příliš mnoho požadavků. Zkuste to později.</string>
+    <string name="chyba_pozadavku">Neplatný požadavek.</string>
+    <string name="chyba_serveru">Došlo k chybě serveru.</string>
+    <string name="chyba_neplatna_odpoved">Server vrátil neplatnou odpověď.</string>
+    <string name="chyba_jina_site">Došlo k chybě síťového připojení.</string>
+
+    <string name="nacitam">Načítám počasí…</string>
+    <string name="zkusit_znovu">Zkusit znovu</string>
+    <string name="obnovit">Obnovit</string>
 </resources>

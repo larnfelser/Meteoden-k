@@ -56,4 +56,16 @@
     <string name="detail_vlhkost">Humidity: %1$d %%</string>
     <string name="detail_vitr">Wind speed: %1$.1f km/h</string>
     <string name="detail_cas">Record time (UTC): %1$s</string>
+
+    <string name="chyba_bez_pripojeni">Check your internet connection.</string>
+    <string name="chyba_server_neodpovida">The server is not responding. Try again later.</string>
+    <string name="chyba_prilis_mnoho_dotazu">Too many requests. Try again later.</string>
+    <string name="chyba_pozadavku">Invalid request.</string>
+    <string name="chyba_serveru">A server error occurred.</string>
+    <string name="chyba_neplatna_odpoved">The server returned an invalid response.</string>
+    <string name="chyba_jina_site">A network error occurred.</string>
+
+    <string name="nacitam">Loading weather…</string>
+    <string name="zkusit_znovu">Try again</string>
+    <string name="obnovit">Refresh</string>
 </resources>

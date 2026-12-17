@@ -8,5 +8,5 @@ interface MeteoRepository {
     suspend fun aktualniPocasi(
         mesto: Mesto,
         vynutitObnovu: Boolean = false
-    ): MeteoZaznam
+    ): VysledekSite<MeteoZaznam>
 }

@@ -21,27 +21,32 @@ class MeteoRepositoryImpl(
     override suspend fun aktualniPocasi(
         mesto: Mesto,
         vynutitObnovu: Boolean
-    ): MeteoZaznam {
+    ): VysledekSite<MeteoZaznam> {
 
-        val sirka = requireNotNull(mesto.sirka)
-        val delka = requireNotNull(mesto.delka)
+        val sirka = mesto.sirka
+            ?: return VysledekSite.Selhani(DuvodSelhani.CHYBA_POZADAVKU)
+
+        val delka = mesto.delka
+            ?: return VysledekSite.Selhani(DuvodSelhani.CHYBA_POZADAVKU)
 
         val ulozene = cache[mesto.id]
 
         if (!vynutitObnovu && ulozene != null &&
             System.currentTimeMillis() - ulozene.stazenoV < PLATNOST_CACHE_MS
         ) {
-            return ulozene.zaznam
+            return VysledekSite.Uspech(ulozene.zaznam)
         }
 
-        val zaznam = meteoApi.pocasi(sirka, delka).toDomain()
+        return bezpecneVolani {
+            val zaznam = meteoApi.pocasi(sirka, delka).toDomain()
 
-        cache[mesto.id] = ZaznamVCache(
-            zaznam,
-            System.currentTimeMillis()
-        )
+            cache[mesto.id] = ZaznamVCache(
+                zaznam,
+                System.currentTimeMillis()
+            )
 
-        return zaznam
+            zaznam
+        }
     }
 
     private companion object {
