@@ -23,6 +23,10 @@ import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
+import cz.utb.meteodenik.data.export.CsvExport
 
 @Composable
 fun MestaObrazovka(
@@ -74,6 +78,9 @@ fun MestaObsah(
     chyba: DuvodSelhani? = null,
     onObnovit: () -> Unit = {}
 ) {
+    val context = LocalContext.current
+    val nazevSdileni = stringResource(R.string.sdilet_csv)
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -82,6 +89,31 @@ fun MestaObsah(
                     Text(stringResource(R.string.app_name))
                 },
                 actions = {
+                    TextButton(
+                        onClick = {
+                            try {
+                                val uri = CsvExport.vytvorCsv(context, mesta)
+                                val intent = CsvExport.sdilejIntent(uri)
+
+                                context.startActivity(
+                                    Intent.createChooser(
+                                        intent,
+                                        nazevSdileni
+                                    )
+                                )
+                            } catch (e: Exception) {
+                                Toast.makeText(
+                                    context,
+                                    R.string.export_chyba,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        enabled = !nacitaSe && mesta.isNotEmpty()
+                    ) {
+                        Text(stringResource(R.string.export_csv))
+                    }
+
                     TextButton(
                         onClick = onObnovit,
                         enabled = !nacitaSe

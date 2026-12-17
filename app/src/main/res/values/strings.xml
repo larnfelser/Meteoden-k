@@ -72,4 +72,8 @@
     <string name="nacitam">Načítám počasí…</string>
     <string name="zkusit_znovu">Zkusit znovu</string>
     <string name="obnovit">Obnovit</string>
+
+    <string name="export_csv">Export CSV</string>
+    <string name="sdilet_csv">Sdílet meteorologická data</string>
+    <string name="export_chyba">Nepodařilo se exportovat data.</string>
 </resources>

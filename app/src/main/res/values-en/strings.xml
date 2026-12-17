@@ -68,4 +68,8 @@
     <string name="nacitam">Loading weather…</string>
     <string name="zkusit_znovu">Try again</string>
     <string name="obnovit">Refresh</string>
+
+    <string name="export_csv">Export CSV</string>
+    <string name="sdilet_csv">Share weather data</string>
+    <string name="export_chyba">Failed to export data.</string>
 </resources>
