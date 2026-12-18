@@ -80,4 +80,7 @@
     <string name="provider_vysledek">Result</string>
     <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
     <string name="provider_bez_mereni">%1$d: %2$s (no measurement)</string>
+
+    <string name="historie_nacist">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
 </resources>

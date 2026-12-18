@@ -84,4 +84,7 @@
     <string name="provider_vysledek">Výsledek</string>
     <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
     <string name="provider_bez_mereni">%1$d: %2$s (bez měření)</string>
+
+    <string name="historie_nacist">Načti historii</string>
+    <string name="historie_chyba">Chyba: %1$s</string>
 </resources>

@@ -68,7 +68,8 @@ fun MestaObrazovka(
         nacitaSe = stav.nacitaSe,
         chyba = stav.chyba,
         onObnovit = viewModel::obnovPocasi,
-        onProvider = onProvider
+        onProvider = onProvider,
+        historieObsah = { HistorieSekce() }
     )
 }
 
@@ -86,7 +87,8 @@ fun MestaObsah(
     nacitaSe: Boolean = false,
     chyba: DuvodSelhani? = null,
     onObnovit: () -> Unit = {},
-    onProvider: () -> Unit = {}
+    onProvider: () -> Unit = {},
+    historieObsah: @Composable () -> Unit = {}
 ) {
     val context = LocalContext.current
     val nazevSdileni = stringResource(R.string.sdilet_csv)
@@ -199,6 +201,7 @@ fun MestaObsah(
                 Text(stringResource(R.string.provider_nadpis))
             }
 
+            historieObsah()
             MestaSeznam(mesta, onSmazatMesto, onOtevrit)
         }
     }
