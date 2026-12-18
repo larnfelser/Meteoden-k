@@ -18,10 +18,12 @@ import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import cz.utb.meteodenik.ui.VizitkaKarta
 import cz.utb.meteodenik.navigace.MeteoDenikNavHost
+import dagger.hilt.android.AndroidEntryPoint
 
 
 private const val TAG = "Cyklus"
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

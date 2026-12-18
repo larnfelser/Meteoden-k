@@ -10,10 +10,12 @@ import cz.utb.meteodenik.ui.MestaObrazovka
 import cz.utb.meteodenik.ui.MestaViewModel
 import cz.utb.meteodenik.ui.detail.DetailObrazovka
 import cz.utb.meteodenik.ui.detail.DetailViewModel
+import cz.utb.meteodenik.ui.MestaProviderObrazovka
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @Composable
 fun MeteoDenikNavHost(
-    mestaViewModel: MestaViewModel = viewModel()
+    mestaViewModel: MestaViewModel = hiltViewModel()
 ) {
     val navController = rememberNavController()
     val stav by mestaViewModel.stav.collectAsStateWithLifecycle()
@@ -27,6 +29,11 @@ fun MeteoDenikNavHost(
                 viewModel = mestaViewModel,
                 onOtevrit = { mesto ->
                     navController.navigate(Detail(mesto.id)) {
+                        launchSingleTop = true
+                    }
+                },
+                onProvider = {
+                    navController.navigate(ProviderTest) {
                         launchSingleTop = true
                     }
                 }
@@ -62,6 +69,14 @@ fun MeteoDenikNavHost(
                         detailViewModel.obnovPocasi(it)
                     }
                 },
+                onZpet = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable<ProviderTest> {
+            MestaProviderObrazovka(
                 onZpet = {
                     navController.popBackStack()
                 }

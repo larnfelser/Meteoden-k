@@ -1,7 +1,8 @@
 package cz.utb.meteodenik.ui
-import cz.utb.meteodenik.data.DuvodSelhani
 
+import android.content.Intent
 import android.content.res.Configuration
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,31 +12,35 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.DuvodSelhani
+import cz.utb.meteodenik.data.export.CsvExport
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.UKAZKOVA_MESTA
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import android.content.Intent
-import android.widget.Toast
-import androidx.compose.ui.platform.LocalContext
-import cz.utb.meteodenik.data.export.CsvExport
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @Composable
 fun MestaObrazovka(
     onOtevrit: (Mesto) -> Unit = {},
-    viewModel: MestaViewModel = viewModel()
+    viewModel: MestaViewModel = hiltViewModel(),
+    onProvider: () -> Unit = {}
 ) {
     val stav by viewModel.stav.collectAsStateWithLifecycle()
 
-    // Rozepsaný text je pouze stav UI, proto používáme rememberSaveable místo ViewModelu.
     var novyNazev by rememberSaveable {
         mutableStateOf("")
     }
@@ -49,17 +54,20 @@ fun MestaObrazovka(
             viewModel.zrusChybu()
         },
         onPridatMesto = {
-            viewModel.pridejMesto(novyNazev)
+            val zadanyNazev = novyNazev
 
-            if (!viewModel.stav.value.jeDuplikat) {
-                novyNazev = ""
+            viewModel.pridejMesto(zadanyNazev) {
+                if (novyNazev == zadanyNazev) {
+                    novyNazev = ""
+                }
             }
         },
         onSmazatMesto = viewModel::smazMesto,
         onOtevrit = onOtevrit,
         nacitaSe = stav.nacitaSe,
         chyba = stav.chyba,
-        onObnovit = viewModel::obnovPocasi
+        onObnovit = viewModel::obnovPocasi,
+        onProvider = onProvider
     )
 }
 
@@ -76,10 +84,13 @@ fun MestaObsah(
     onOtevrit: (Mesto) -> Unit = {},
     nacitaSe: Boolean = false,
     chyba: DuvodSelhani? = null,
-    onObnovit: () -> Unit = {}
+    onObnovit: () -> Unit = {},
+    onProvider: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val nazevSdileni = stringResource(R.string.sdilet_csv)
+    val scope = rememberCoroutineScope()
+    var exportuje by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -91,25 +102,38 @@ fun MestaObsah(
                 actions = {
                     TextButton(
                         onClick = {
-                            try {
-                                val uri = CsvExport.vytvorCsv(context, mesta)
-                                val intent = CsvExport.sdilejIntent(uri)
+                            exportuje = true
 
-                                context.startActivity(
-                                    Intent.createChooser(
-                                        intent,
-                                        nazevSdileni
+                            scope.launch {
+                                try {
+                                    val uri = withContext(Dispatchers.IO) {
+                                        CsvExport.vytvorCsv(context, mesta)
+                                    }
+
+                                    val intent = CsvExport.sdilejIntent(uri)
+
+                                    context.startActivity(
+                                        Intent.createChooser(
+                                            intent,
+                                            nazevSdileni
+                                        )
                                     )
-                                )
-                            } catch (e: Exception) {
-                                Toast.makeText(
-                                    context,
-                                    R.string.export_chyba,
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (e: Exception) {
+                                    Toast.makeText(
+                                        context,
+                                        R.string.export_chyba,
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                } finally {
+                                    exportuje = false
+                                }
                             }
                         },
-                        enabled = !nacitaSe && mesta.isNotEmpty()
+                        enabled = !nacitaSe &&
+                                !exportuje &&
+                                mesta.isNotEmpty()
                     ) {
                         Text(stringResource(R.string.export_csv))
                     }
@@ -167,6 +191,10 @@ fun MestaObsah(
                 ),
                 style = MaterialTheme.typography.titleMedium
             )
+
+            TextButton(onClick = onProvider) {
+                Text(stringResource(R.string.provider_nadpis))
+            }
 
             MestaSeznam(mesta, onSmazatMesto, onOtevrit)
         }

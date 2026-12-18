@@ -76,4 +76,12 @@
     <string name="export_csv">Export CSV</string>
     <string name="sdilet_csv">Sdílet meteorologická data</string>
     <string name="export_chyba">Nepodařilo se exportovat data.</string>
+
+    <string name="provider_nadpis">ContentProvider</string>
+    <string name="provider_vsechna">Všechna města</string>
+    <string name="provider_mesto_dva">Město č. 2</string>
+    <string name="provider_neznama">Neznámá cesta</string>
+    <string name="provider_vysledek">Výsledek</string>
+    <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_bez_mereni">%1$d: %2$s (bez měření)</string>
 </resources>
