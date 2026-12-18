@@ -32,6 +32,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.compose.ui.res.painterResource
 
 @Composable
 fun MestaObrazovka(
@@ -100,7 +101,7 @@ fun MestaObsah(
                     Text(stringResource(R.string.app_name))
                 },
                 actions = {
-                    TextButton(
+                    IconButton(
                         onClick = {
                             exportuje = true
 
@@ -135,9 +136,11 @@ fun MestaObsah(
                                 !exportuje &&
                                 mesta.isNotEmpty()
                     ) {
-                        Text(stringResource(R.string.export_csv))
+                        Icon(
+                            painter = painterResource(R.drawable.ic_share),
+                            contentDescription = stringResource(R.string.export_csv)
+                        )
                     }
-
                     TextButton(
                         onClick = onObnovit,
                         enabled = !nacitaSe
