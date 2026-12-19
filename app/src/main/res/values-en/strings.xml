@@ -83,4 +83,8 @@
 
     <string name="historie_nacist">Load history</string>
     <string name="historie_chyba">Error: %1$s</string>
+
+    <string name="historie_planovat">Schedule update</string>
+    <string name="historie_stav_ulohy">Task status: %1$s</string>
+    <string name="historie_nenaplanovano">Not scheduled</string>
 </resources>

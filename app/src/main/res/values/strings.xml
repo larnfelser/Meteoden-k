@@ -87,4 +87,8 @@
 
     <string name="historie_nacist">Načti historii</string>
     <string name="historie_chyba">Chyba: %1$s</string>
+
+    <string name="historie_planovat">Naplánovat aktualizaci</string>
+    <string name="historie_stav_ulohy">Stav úlohy: %1$s</string>
+    <string name="historie_nenaplanovano">Nenaplánováno</string>
 </resources>
